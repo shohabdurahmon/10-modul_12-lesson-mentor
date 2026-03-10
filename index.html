@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Guide - 12-Dars: Yakuniy Tahlil, Deploy & Taqdimot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(250, 204, 21, 0.15); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #FACC15 0%, #3B82F6 50%, #8B5CF6 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { box-shadow: 0 0 25px rgba(250, 204, 21, 0.08); transform: translateY(-2px); border-color: #FACC15; }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid; z-index: 10; }
+
+        .teacher-tip { background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3B82F6; padding: 1.2rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .deploy-tip { background: rgba(139, 92, 246, 0.1); border-left: 4px solid #8B5CF6; padding: 1.2rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+        .success-tip { background: rgba(250, 204, 21, 0.1); border-left: 4px solid #FACC15; padding: 1.2rem; border-radius: 0 8px 8px 0; margin: 1.5rem 0; }
+
+        .concept-badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .code-container { background: #0b1120; border-radius: 8px; padding: 1.2rem; font-family: 'Fira Code', monospace; border: 1px solid #1e293b; font-size: 13px; line-height: 1.6; overflow-x: auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
+
+        /* Code highlight colors */
+        .c-tag { color: #569CD6; } /* Blue */
+        .c-string { color: #CE9178; } /* Orange/Brown */
+        .c-django { color: #C586C0; font-weight: bold; } /* Purple */
+        .c-comment { color: #6A9955; font-style: italic; } /* Green */
+        .c-bool { color: #d19a66; font-weight: bold; } /* Orange */
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-[#FACC15] flex items-center justify-center text-[#FACC15] shadow-[0_0_10px_rgba(250,204,21,0.2)]">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Mentor<span class="text-[#FACC15]">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">12-Dars: Yakuniy Tahlil & Deploy</p>
+            </div>
+        </div>
+
+        <!-- PDP Junior Logo -->
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="font-black text-[22px] tracking-tight text-white">PDP</span>
+                <span class="text-[#00D1D1] font-bold text-[15px] tracking-tight mt-[-3px]">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-[#00D1D1] rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)] shrink-0">
+                <div class="w-6 h-3.5 bg-[#0F172A] rounded-full flex items-center justify-center">
+                    <span class="text-[7px] text-[#00D1D1] font-bold font-mono leading-none mt-[1px] ml-[1px]">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Lesson Goal -->
+        <section class="mb-16 bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-[#FACC15]/30 shadow-2xl relative overflow-hidden">
+            <i class="fas fa-rocket absolute -right-10 -top-10 text-[200px] text-white/5 rotate-12"></i>
+
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-flag-checkered text-[#FACC15]"></i> Dars Maqsadi & Fokus
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 relative z-10">
+                Ushbu 12-dars kursning haqiqiy yakuni hisoblanadi. O'quvchilar qilgan E-commerce loyihasi juda katta va ko'p qismli bo'lgani uchun, bugun uni <b>100% tugallanganligini</b> batafsil tahlil qilamiz. Asosiy maqsad — loyiha lokal kompyuterdan chiqib, internetga <b>(Serverga)</b> joylanganligini tekshirish va o'quvchilardan o'z ishlarini mustaqil ravishda taqdimot <b>(Pitching)</b> qilib berishlarini talab qilishdir.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-hourglass-half text-yellow-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Vaqt</span>
+                    <span class="text-sm font-bold text-white">120 daqiqa</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-search-plus text-yellow-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">1-Bosqich</span>
+                    <span class="text-sm font-bold text-white">To'liq Tahlil</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-cloud-upload-alt text-blue-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">2-Bosqich</span>
+                    <span class="text-sm font-bold text-white">Deploy & Server</span>
+                </div>
+                <div class="text-center p-3 bg-slate-900/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-microphone-alt text-purple-400 mb-2 text-lg"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">3-Bosqich</span>
+                    <span class="text-sm font-bold text-white">Loyiha Himoyasi</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: 100% Analysis -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-[#FACC15]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-l-[#FACC15]">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-[#FACC15] bg-[#FACC15]/10">1-Qadam: Katta Tahlil (30 min)</span>
+                        <i class="fas fa-microscope text-[#FACC15] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Loyihani 100% Tugallanganligini Tahlil Qilish</h3>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Loyiha hajmi juda katta bo'lganligi sababli, mayda detallar esdan chiqishi oson. Quyidagi checklist bo'yicha har bir o'quvchining loyihasidagi "yurak" funksiyalar ishlab turganligini tekshirib chiqing.
+                    </p>
+
+                    <div class="bg-slate-900 border border-slate-700 p-5 rounded-xl space-y-4">
+                        <h4 class="text-white font-bold flex items-center gap-2 mb-2"><i class="fas fa-list-ol text-yellow-500"></i> Mentor Checklisti: E-commerce</h4>
+
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/50 rounded-lg border border-slate-600/50">
+                            <div class="mt-1 w-5 h-5 rounded-full border border-yellow-500 flex items-center justify-center text-yellow-500 font-bold shrink-0 text-xs"><i class="fas fa-check text-[10px]"></i></div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Autentifikatsiya va OTP</p>
+                                <p class="text-xs text-gray-400 mt-1">Register, haqiqiy pochtaga OTP kod borishi, Login va Forgot Password oqimlari to'liq ishlayaptimi? Sessiyalar tozalanayaptimi?</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/50 rounded-lg border border-slate-600/50">
+                            <div class="mt-1 w-5 h-5 rounded-full border border-yellow-500 flex items-center justify-center text-yellow-500 font-bold shrink-0 text-xs"><i class="fas fa-check text-[10px]"></i></div>
+                            <div>
+                                <p class="text-sm font-bold text-white">AI bilan yasalgan UI</p>
+                                <p class="text-xs text-gray-400 mt-1">O'tgan darslarda yasalgan zamonaviy vizual interfeys Djangoga to'g'ri ulanganmi? For looplar qattiq kod (hardcode) qilinmaganmi?</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-3 bg-slate-800/50 rounded-lg border border-slate-600/50">
+                            <div class="mt-1 w-5 h-5 rounded-full border border-yellow-500 flex items-center justify-center text-yellow-500 font-bold shrink-0 text-xs"><i class="fas fa-check text-[10px]"></i></div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Xarid Jarayoni (Checkout)</p>
+                                <p class="text-xs text-gray-400 mt-1">Savatga tovar qo'shish, miqdorini o'zgartirish, umumiy narxni hisoblash va buyurtmani bazaga yozish qismi yakunlanganmi?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Deployment Verification -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-[#3B82F6]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-l-[#3B82F6]">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-white bg-[#3B82F6] px-3 py-1">2-Qadam: Server (40 min)</span>
+                        <i class="fas fa-server text-[#3B82F6] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Deployni Tekshirish (Production)</h3>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Loyiha faqat o'quvchining kompyuterida (localhost:8000) emas, balki real serverda (Render, PythonAnywhere yoki Railway kabi) barchaga ko'rinadigan holatda bo'lishi shart.
+                    </p>
+
+                    <div class="deploy-tip">
+                        <h4 class="text-[#3B82F6] font-bold text-sm mb-2 uppercase tracking-wider"><i class="fas fa-globe"></i> Tekshirilishi shart bo'lgan settings.py sozlamalari:</h4>
+                        <p class="text-[13px] text-blue-50/90 leading-relaxed mb-3">Ko'pincha o'quvchilar loyihani serverga qo'yganidan keyin xatoliklar chiqadi yoki rasmlar ishlamay qoladi. Ularning kodida quyidagilar borligiga ishonch hosil qiling:</p>
+
+                        <div class="bg-black/50 p-3 rounded border border-blue-500/30 font-mono">
+                            <code class="text-xs text-gray-400">
+                                <span class="c-comment"># 1. Debug rejimi o'chirilgan bo'lishi kerak</span><br>
+                                DEBUG = <span class="c-bool">False</span><br><br>
+
+                                <span class="c-comment"># 2. Ruxsat etilgan domenlar kiritilganmi?</span><br>
+                                ALLOWED_HOSTS = [<span class="c-string">'loyiha-nomi.onrender.com'</span>, <span class="c-string">'.pythonanywhere.com'</span>]<br><br>
+
+                                <span class="c-comment"># 3. Statik fayllar uchun WhiteNoise yoki xosting sozlamalari (agar ishlatilsa)</span><br>
+                                MIDDLEWARE = [<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;...<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-string">'whitenoise.middleware.WhiteNoiseMiddleware'</span>,<br>
+                                ]
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-slate-800 rounded-lg border border-slate-600">
+                        <p class="text-xs text-gray-300"><i class="fas fa-database text-blue-400 mr-2"></i> <b>Ma'lumotlar bazasi:</b> Serverga joylanganda eski bazadagi tovarlar o'chib ketadi. O'quvchi serverning o'zida yangi superuser yaratib, kamida 4-5 ta mahsulot va kategoriya qo'shganligini tekshiring.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Independent Presentation (Pitching) -->
+            <div class="mb-6 relative">
+                <div class="step-dot border-[#8B5CF6]"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-l-[#8B5CF6]">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-white bg-[#8B5CF6] px-3 py-1">3-Qadam: Mustaqil Himoya (50 min)</span>
+                        <i class="fas fa-chalkboard-teacher text-[#8B5CF6] text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Loyihani Mustaqil Gapirib Berish (Pitching)</h3>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed">
+                        Dasturchi faqat kod yozishi emas, balki o'z mahsulotini <b>"sota olishi"</b> va tushuntirib bera olishi kerak. Har bir o'quvchiga navbat beriladi. Ular sinfga o'z loyihasini xuddi mijozga topshirayotgandek tushuntirishlari shart.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                            <h5 class="text-sm font-bold text-purple-400 mb-3"><i class="fas fa-bullhorn mr-2"></i> O'quvchi nimalarni gapirishi kerak?</h5>
+                            <ul class="text-[13px] text-gray-300 space-y-2 list-disc pl-5">
+                                <li>Loyihaning asosiy maqsadi va qaysi auditoriyaga mo'ljallanganligi.</li>
+                                <li>Saytning dizayn yechimlari (AI ga qanday prompt berilgani).</li>
+                                <li>Foydalanuvchi yo'li (User journey): Registratsiyadan boshlab tovar sotib olishgacha bo'lgan qadamlar amalda ko'rsatiladi.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                            <h5 class="text-sm font-bold text-purple-400 mb-3"><i class="fas fa-question-circle mr-2"></i> Mentor uchun texnik savollar:</h5>
+                            <p class="text-[12px] text-gray-400 mb-2">Taqdimot vaqtida quyidagi savollarni bering:</p>
+                            <ul class="text-[12px] text-gray-300 space-y-2 list-none">
+                                <li><i class="fas fa-angle-right text-purple-500 mr-1"></i> "Bu sahifada nechta jadval (model) o'zaro bog'langan?"</li>
+                                <li><i class="fas fa-angle-right text-purple-500 mr-1"></i> "Parolni tiklashda xavfsizlikni qanday ta'minlading?"</li>
+                                <li><i class="fas fa-angle-right text-purple-500 mr-1"></i> "Loyihangni internetga qanday joylading va qanday qiyinchilik bo'ldi?"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="success-tip mt-6">
+                        <h4 class="text-[#FACC15] font-bold text-sm mb-2"><i class="fas fa-star"></i> Yakuniy Xulosa va Baholash</h4>
+                        <p class="text-[13px] text-yellow-50/90 leading-relaxed">
+                            Barcha o'quvchilar chiqish qilib bo'lgach, ularning mehnatini munosib baholang. Kursni muvaffaqiyatli tugatganliklari, katta va real E-commerce loyihasini servergacha olib chiqa olganliklari bilan tabriklang! Bu ularning portfoliosidagi birinchi yirik ishi bo'lib qoladi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-[10px] tracking-[0.2em] border-t border-slate-800 uppercase bg-slate-900 mt-10">
+        &copy; 2026 PDP Junior Academy | Teacher's Manual - Lesson 12
+    </footer>
+
+</body>
+</html>
